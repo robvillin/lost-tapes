@@ -1,0 +1,1586 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>The Lost Tapes — Rob Villin · American Black News Weekly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #0c0a08;
+        --bg-raise: #161210;
+        --panel: #1a1512;
+        --panel-line: #2e2620;
+        --ink: #f4ecdd;
+        --ink-dim: #b8ab94;
+        --ink-faint: #7d7261;
+        --gold: #e9b83c;
+        --gold-deep: #c1912a;
+        --on-gold: #1a1206;
+        --play-shadow: rgba(0,0,0,.55);
+        --bar-bg: rgba(16,12,9,.92);
+        --track-hover: #241c16;
+        --track-active: #2b2013;
+        color-scheme: dark;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #efe9dd;
+          --bg-raise: #f7f2e7;
+          --panel: #fbf8f1;
+          --panel-line: #ddd2bd;
+          --ink: #1d1710;
+          --ink-dim: #5d5342;
+          --ink-faint: #8a7d66;
+          --gold: #a97a12;
+          --gold-deep: #8a6208;
+          --on-gold: #fff8e8;
+          --play-shadow: rgba(60,40,0,.35);
+          --bar-bg: rgba(250,246,236,.94);
+          --track-hover: #f1e9d8;
+          --track-active: #f3e5c3;
+          color-scheme: light;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        /* Room for the fixed player bar, so it never covers the footer. */
+        padding-bottom: 8.5rem;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      @media (max-width: 40rem) { body { padding-bottom: 6.75rem; } }
+
+      .wrap { max-width: 76rem; margin: 0 auto; padding: 0 1rem; }
+
+      /* ---------- Advisory banner ---------- */
+      .advisory {
+        background: #0a0805;
+        border-bottom: 3px solid #e9b83c;
+        color: #f4ecdd;
+        padding: .8rem 1rem .9rem;
+        text-align: center;
+      }
+      .advisory .adv-row {
+        display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+        gap: .5rem .9rem;
+      }
+      .advisory .adv-age {
+        display: inline-block;
+        border: 3px solid #e9b83c; color: #e9b83c;
+        font-weight: 900; font-size: 1.35rem; line-height: 1;
+        padding: .3rem .5rem; letter-spacing: .02em;
+      }
+      .advisory .adv-main {
+        font-weight: 900; letter-spacing: .06em; text-transform: uppercase;
+        font-size: clamp(1rem, 3.4vw, 1.3rem); line-height: 1.15;
+      }
+      .advisory .adv-main .adv-gold { color: #e9b83c; }
+      .advisory .adv-sub {
+        margin: .45rem 0 0;
+        font-family: "Archivo Narrow", sans-serif;
+        font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+        font-size: .78rem; color: #d8cbae;
+      }
+      .advisory .adv-sub span + span::before { content: "·"; margin: 0 .55rem; color: #e9b83c; }
+      @media (max-width: 40rem) {
+        .advisory { padding: .45rem .5rem .5rem; }
+        .advisory .adv-row { flex-wrap: nowrap; gap: .5rem; }
+        .advisory .adv-age { font-size: 1.05rem; border-width: 2px; padding: .22rem .4rem; }
+        .advisory .adv-main { font-size: .88rem; }
+        .advisory .adv-sub { font-size: .6rem; letter-spacing: .02em; margin-top: .3rem; }
+        /* Tighter header spacing on phones, so the jump nav stays
+           clear of the fixed player bar in the first screenful. */
+        .intro { padding-top: .9rem; }
+        .intro h1 { font-size: 2.35rem; }
+        .intro .masthead { margin-bottom: .6rem; padding-bottom: .5rem; }
+        .brand-logo-top { margin-top: .45rem; }
+        .brand-logo-top img { width: min(400px, 58vw); }
+        .playall-row { margin-top: .85rem; }
+        .volnav { margin-top: .6rem; gap: .35rem; }
+        .volnav a { padding: .28rem .7rem; }
+      }
+
+      /* ---------- Intro ---------- */
+      .intro { padding: 2.25rem 0 1.25rem; }
+      .intro .artist {
+        margin: 0 0 .35rem;
+        font-family: "Archivo Narrow", "Archivo", sans-serif;
+        font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        font-size: .8rem; color: var(--gold);
+      }
+      .intro h1 {
+        margin: 0;
+        font-weight: 900; font-style: italic;
+        font-size: clamp(2.6rem, 8vw, 4.6rem);
+        line-height: .95; letter-spacing: -.01em;
+        text-transform: uppercase;
+      }
+      .intro .lede {
+        margin: .8rem 0 0; max-width: 38rem;
+        color: var(--ink-dim); font-size: 1.02rem; line-height: 1.5;
+      }
+      .intro .lede strong { color: var(--ink); }
+      .intro .masthead {
+        margin: 0 0 .9rem; padding-bottom: .7rem;
+        border-bottom: 2px solid var(--gold-deep);
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem;
+      }
+      .intro .masthead .paper {
+        font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+        letter-spacing: .18em; text-transform: uppercase; font-size: .92rem; color: var(--ink);
+      }
+      .intro .masthead .dept {
+        font-family: "Archivo Narrow", sans-serif; font-weight: 600;
+        letter-spacing: .14em; text-transform: uppercase; font-size: .74rem; color: var(--ink-faint);
+      }
+      .intro .note {
+        margin: .7rem 0 0; max-width: 38rem;
+        color: var(--ink-dim); font-size: .95rem; line-height: 1.55;
+      }
+      .intro .note strong { color: var(--gold); }
+
+      /* ---------- Company logo ---------- */
+      .brand-logo-top { margin: 1.15rem auto 0; text-align: center; }
+      .brand-logo-top img {
+        display: block; margin: 0 auto;
+        width: min(400px, 86vw); height: auto;
+      }
+      .brand-logo-foot { padding: 0 0 1.5rem; text-align: center; }
+      .brand-logo-foot img {
+        display: block; margin: 0 auto;
+        width: min(240px, 62vw); height: auto;
+      }
+
+      /* ---------- Play-all + volume jump ---------- */
+      .playall-row { margin: 1.15rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; }
+      .playall {
+        display: inline-flex; align-items: center; gap: .6rem;
+        background: var(--gold); color: var(--on-gold);
+        border: 0; border-radius: 999px; cursor: pointer;
+        font: inherit; font-weight: 800; font-size: 1rem;
+        padding: .8rem 1.35rem; min-height: 3rem;
+        box-shadow: 0 6px 22px var(--play-shadow);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .playall svg { width: 1.25rem; height: 1.25rem; display: block; }
+      .playall .ic-pause { display: none; }
+      body.is-playing .playall .ic-play { display: none; }
+      body.is-playing .playall .ic-pause { display: block; }
+      .playall:hover { filter: brightness(1.06); }
+      .playall:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .playall-hint { color: var(--ink-faint); font-size: .88rem; line-height: 1.45; max-width: 22rem; }
+
+      .volnav { margin: .95rem 0 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+      .volnav a {
+        font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+        letter-spacing: .08em; text-transform: uppercase; font-size: .78rem;
+        color: var(--ink-dim); text-decoration: none;
+        border: 1px solid var(--panel-line); border-radius: 999px;
+        padding: .42rem .75rem; background: var(--panel);
+      }
+      .volnav a:hover, .volnav a:focus-visible { color: var(--gold); border-color: var(--gold-deep); }
+      .volnav a.new { color: var(--gold); border-color: var(--gold-deep); }
+      .album { scroll-margin-top: 1rem; }
+
+      /* ---------- Freestyle video ---------- */
+      .freestyle { padding: 0 0 2rem; }
+      .freestyle .fs-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+      @media (min-width: 52rem) { .freestyle .fs-grid { grid-template-columns: 1fr 1fr; } }
+      .freestyle .fs-panel {
+        background: var(--panel); border: 1px solid var(--gold-deep);
+        border-radius: 10px; overflow: hidden;
+        padding: 1.25rem 1rem 1.4rem; text-align: center;
+      }
+      .freestyle .fs-kicker {
+        margin: 0; font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+        letter-spacing: .12em; text-transform: uppercase; font-size: .74rem; color: var(--gold);
+      }
+      .freestyle h2 {
+        margin: .15rem 0 0; font-size: 1.42rem; font-weight: 900;
+        text-transform: uppercase; line-height: 1.05;
+      }
+      .freestyle .fs-sub { margin: .35rem auto 0; color: var(--ink-dim); font-size: .95rem; line-height: 1.5; max-width: 30rem; }
+      .freestyle .fs-video { margin: 1rem auto 0; max-width: 21rem; }
+      .freestyle video {
+        display: block; width: 100%; height: auto;
+        border-radius: 8px; border: 1px solid var(--gold-deep); background: #000;
+      }
+
+      /* ---------- Album grid ---------- */
+      .grid {
+        display: grid; gap: 1.25rem;
+        grid-template-columns: 1fr;
+        padding-bottom: 2rem;
+      }
+      @media (min-width: 40rem) { .grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 64rem) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+      .album {
+        background: var(--panel);
+        border: 1px solid var(--panel-line);
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex; flex-direction: column;
+      }
+      .album.is-live { border-color: var(--gold-deep); box-shadow: 0 0 0 1px var(--gold-deep); }
+
+      .cover { position: relative; aspect-ratio: 1 / 1; background: #000; }
+      .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .cover-play {
+        position: absolute; inset: 0;
+        display: flex; align-items: flex-end; justify-content: space-between;
+        padding: 0.9rem;
+        background: transparent; border: 0; cursor: pointer;
+        width: 100%; text-align: left;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .cover-play .play-tag {
+        align-self: flex-end;
+        display: inline-flex; align-items: center; gap: .4rem;
+        background: rgba(10,8,5,.85); color: #ffd968;
+        font-family: "Archivo Narrow", sans-serif;
+        font-weight: 700; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+        padding: .5rem .75rem; border-radius: 999px;
+        pointer-events: none;
+      }
+      .cover-play .play-tag .tag-pause { display: none; }
+      .album.is-live.is-playing .cover-play .play-tag .tag-play { display: none; }
+      .album.is-live.is-playing .cover-play .play-tag .tag-pause { display: inline; }
+      .cover-play .disc {
+        width: 4.25rem; height: 4.25rem; border-radius: 50%;
+        background: var(--gold); color: var(--on-gold);
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 6px 22px var(--play-shadow);
+        transition: transform .15s ease;
+        flex: none;
+      }
+      .cover-play:hover .disc, .cover-play:focus-visible .disc { transform: scale(1.07); }
+      .cover-play:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+      .cover-play svg { width: 1.9rem; height: 1.9rem; display: block; }
+      .cover-play .ic-pause { display: none; }
+      .album.is-live.is-playing .cover-play .ic-play { display: none; }
+      .album.is-live.is-playing .cover-play .ic-pause { display: block; }
+
+      .live-chip {
+        position: absolute; top: .8rem; left: .8rem;
+        display: none; align-items: center; gap: .45rem;
+        background: rgba(10,8,5,.82); color: #ffd968;
+        font-family: "Archivo Narrow", sans-serif;
+        font-weight: 700; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+        padding: .35rem .6rem; border-radius: 999px;
+        pointer-events: none;
+      }
+      /* Parental Advisory badge on every album cover — classic corner label. */
+      .pa-badge {
+        position: absolute; top: .8rem; right: .8rem; z-index: 3;
+        background: #0a0805; color: #f4ecdd;
+        border: 2px solid #f4ecdd;
+        padding: .3rem .45rem .34rem;
+        text-align: center; line-height: 1.12;
+        text-transform: uppercase; pointer-events: none;
+      }
+      .pa-badge .pa-top {
+        display: block;
+        font-family: "Archivo Narrow", sans-serif;
+        font-weight: 700; font-size: .52rem; letter-spacing: .14em;
+      }
+      .pa-badge .pa-main {
+        display: block;
+        font-weight: 900; font-size: .68rem; letter-spacing: .05em;
+      }
+
+      .album.is-live .live-chip { display: inline-flex; }
+      .live-chip .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--gold); }
+      .album.is-live.is-playing .live-chip .dot { animation: pulse 1.1s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+
+      .album-head { padding: .95rem 1rem .35rem; }
+      .album-head .vol {
+        margin: 0; font-family: "Archivo Narrow", sans-serif;
+        font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+        font-size: .74rem; color: var(--gold);
+      }
+      .album-head h2 {
+        margin: .15rem 0 0; font-size: 1.42rem; font-weight: 900;
+        text-transform: uppercase; letter-spacing: .005em; line-height: 1.05;
+      }
+      .album-head .meta { margin: .3rem 0 0; color: var(--ink-faint); font-size: .85rem; }
+      .album-head .story { margin: .45rem 0 0; color: var(--ink-dim); font-size: .9rem; line-height: 1.5; }
+
+      /* ---------- Track list ---------- */
+      .tracks { list-style: none; margin: .5rem 0 0; padding: 0 .5rem .6rem; }
+      .track {
+        display: flex; align-items: center; gap: .6rem; width: 100%;
+        background: transparent; border: 0; border-radius: 7px;
+        padding: .55rem .5rem; min-height: 3rem;
+        color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .track:hover { background: var(--track-hover); }
+      .track:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+      .track .num {
+        font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+        color: var(--ink-faint); width: 1.35rem; flex: none; text-align: center;
+        font-size: .95rem;
+      }
+      .track .t-main { flex: 1 1 auto; min-width: 0; }
+      .track .t-title { display: block; font-weight: 700; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .track .t-feat { display: block; color: var(--ink-faint); font-size: .8rem; }
+      .track .t-state { width: 1.5rem; flex: none; display: flex; align-items: center; justify-content: center; color: var(--gold); }
+      .track .t-state svg { width: 1.05rem; height: 1.05rem; display: none; }
+      .track:hover .t-state .ic-play, .track:focus-visible .t-state .ic-play { display: block; }
+      .track.is-current { background: var(--track-active); }
+      .track.is-current .t-title { color: var(--gold); }
+      .track.is-current .num { color: var(--gold); }
+      .track.is-current .t-state .ic-play { display: none; }
+      .track.is-current .t-state .ic-pause { display: block; }
+      .track.is-current:not(.is-playing) .t-state .ic-pause { display: none; }
+      .track.is-current:not(.is-playing) .t-state .ic-play { display: block; }
+      .track .dl {
+        flex: none; display: flex; align-items: center; justify-content: center;
+        width: 2.25rem; height: 2.25rem; border-radius: 50%;
+        color: var(--ink-faint); text-decoration: none;
+      }
+      .track .dl:hover, .track .dl:focus-visible { color: var(--gold); background: var(--track-hover); }
+      .track .dl svg { width: 1.05rem; height: 1.05rem; display: block; }
+
+      /* equalizer bars on the playing track */
+      .eq { display: none; align-items: flex-end; gap: 2px; height: 14px; }
+      .eq i { width: 3px; background: var(--gold); border-radius: 1px; animation: eqb 0.9s ease-in-out infinite; }
+      .eq i:nth-child(1) { height: 60%; animation-delay: 0s; }
+      .eq i:nth-child(2) { height: 100%; animation-delay: .22s; }
+      .eq i:nth-child(3) { height: 45%; animation-delay: .45s; }
+      .eq i:nth-child(4) { height: 80%; animation-delay: .12s; }
+      @keyframes eqb { 0%,100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+      .eq i { transform-origin: bottom; }
+      .track.is-current.is-playing .eq { display: inline-flex; }
+      .track.is-current.is-playing .t-state svg { display: none !important; }
+
+      /* per-album merch lineup (Vol. 7–9) */
+      .merch { margin: 0; padding: 0 .6rem .8rem; }
+      .merch img {
+        display: block; width: 100%; height: auto;
+        border-radius: 7px; border: 1px solid var(--panel-line); background: #f4f1ea;
+      }
+      .merch figcaption { margin-top: .5rem; color: var(--ink-dim); font-size: .85rem; line-height: 1.45; }
+      .merch .merch-tag {
+        display: inline-block; margin-right: .3rem;
+        font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+        letter-spacing: .1em; text-transform: uppercase; font-size: .7rem;
+        color: var(--on-gold); background: var(--gold);
+        padding: .14rem .45rem; border-radius: 4px; vertical-align: .08em;
+      }
+
+      /* ---------- Card ladder ---------- */
+      .ladder { padding: 0 0 2rem; scroll-margin-top: 1rem; }
+      .ladder .lad-head { padding: 0 0 .9rem; }
+      .ladder .lad-kicker {
+        margin: 0; font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+        letter-spacing: .12em; text-transform: uppercase; font-size: .74rem; color: var(--gold);
+      }
+      .ladder h2 {
+        margin: .15rem 0 0; font-size: 1.42rem; font-weight: 900;
+        text-transform: uppercase; line-height: 1.05;
+      }
+      .ladder .lad-sub { margin: .35rem 0 0; color: var(--ink-dim); font-size: .95rem; line-height: 1.5; max-width: 44rem; }
+      .ladder .lad-steps {
+        list-style: none; margin: 0; padding: 0;
+        display: grid; gap: .8rem; grid-template-columns: 1fr;
+      }
+      @media (min-width: 40rem) { .ladder .lad-steps { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 64rem) { .ladder .lad-steps { grid-template-columns: repeat(4, 1fr); } }
+      .ladder .lad-step {
+        background: var(--panel); border: 1px solid var(--panel-line);
+        border-radius: 10px; padding: 1rem 1.05rem 1.05rem;
+      }
+      .ladder .lad-price {
+        display: block; font-weight: 900; font-size: 1.55rem; line-height: 1;
+        color: var(--gold); letter-spacing: .01em;
+      }
+      .ladder .lad-name {
+        display: block; margin-top: .45rem; font-weight: 800; font-size: 1rem; line-height: 1.25;
+      }
+      .ladder .lad-desc { display: block; margin-top: .35rem; color: var(--ink-dim); font-size: .88rem; line-height: 1.5; }
+      .ladder .lad-desc a { color: var(--gold); font-weight: 700; text-decoration: none; }
+      .ladder .lad-desc a:hover, .ladder .lad-desc a:focus-visible { text-decoration: underline; }
+
+      /* ---------- Header counts line ---------- */
+      .intro .counts {
+        margin: .55rem 0 0;
+        font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+        letter-spacing: .16em; text-transform: uppercase; font-size: .92rem; color: var(--ink-dim);
+      }
+      .intro .counts strong { color: var(--gold); }
+
+      /* ---------- Merch feature (lighters & trays) ---------- */
+      .merch-feature { padding: 0 0 2rem; }
+      .merch-feature .mf-head { padding: 0 0 .9rem; }
+      .merch-feature .mf-kicker {
+        margin: 0; font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+        letter-spacing: .12em; text-transform: uppercase; font-size: .74rem; color: var(--gold);
+      }
+      .merch-feature h2 {
+        margin: .15rem 0 0; font-size: 1.42rem; font-weight: 900;
+        text-transform: uppercase; line-height: 1.05;
+      }
+      .merch-feature .mf-sub { margin: .35rem 0 0; color: var(--ink-dim); font-size: .95rem; line-height: 1.5; max-width: 44rem; }
+      .merch-feature figure {
+        margin: 0; background: var(--panel); border: 1px solid var(--panel-line);
+        border-radius: 10px; overflow: hidden;
+      }
+      .merch-feature figure img { display: block; width: 100%; height: auto; }
+      .merch-feature figcaption { padding: .7rem 1rem .85rem; color: var(--ink-dim); font-size: .88rem; line-height: 1.5; }
+      .merch-feature figcaption strong { color: var(--ink); }
+
+      /* per-album progress strip */
+      .album-progress { height: 4px; background: var(--panel-line); display: none; }
+      .album.is-live .album-progress { display: block; }
+      .album-progress i { display: block; height: 100%; width: 0%; background: var(--gold); }
+
+      /* ---------- Featured artist (Yo. Dot) ---------- */
+      .featured { padding: 0 0 2rem; scroll-margin-top: 1rem; }
+      .featured .feat-panel {
+        background: var(--panel); border: 1px solid var(--gold-deep);
+        border-radius: 10px; overflow: hidden;
+        display: grid; grid-template-columns: 1fr;
+      }
+      .featured .feat-photo { background: #111; min-height: 0; align-self: start; }
+      .featured .feat-photo img {
+        display: block; width: 100%; height: auto; object-fit: contain; object-position: center center;
+        aspect-ratio: 2 / 1;
+      }
+      .featured .feat-body { padding: 1.4rem 1.15rem 1.5rem; text-align: center; }
+      @media (min-width: 52rem) { .featured .feat-body { padding: 2rem 2rem 2.1rem; text-align: left; } }
+      .featured .feat-route {
+        margin: .9rem 0 0; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem .65rem;
+        font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+        letter-spacing: .14em; text-transform: uppercase; font-size: .92rem; color: var(--ink);
+      }
+      @media (min-width: 52rem) { .featured .feat-route { justify-content: flex-start; } }
+      .featured .feat-route .from { color: var(--ink-faint); font-size: .74rem; letter-spacing: .18em; width: 100%; }
+      @media (min-width: 52rem) { .featured .feat-route .from { width: auto; } }
+      .featured .feat-route .city { color: var(--gold); }
+      .featured .feat-route .arrow { color: var(--ink-dim); font-size: 1.1rem; line-height: 1; }
+      .featured .feat-bars {
+        margin: 1.15rem auto 0; max-width: 34rem;
+        border: 1px solid var(--panel-line); border-radius: 8px; background: var(--bg-raise);
+        padding: .9rem 1rem 1rem;
+      }
+      @media (min-width: 52rem) { .featured .feat-bars { margin-left: 0; margin-right: 0; } }
+      .featured .feat-bars-label {
+        margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+        letter-spacing: .14em; text-transform: uppercase; font-size: .74rem; color: var(--gold);
+      }
+      .featured .feat-bars-label > span:last-child { color: var(--ink-faint); letter-spacing: .08em; }
+      .featured .feat-bars-label .bars-brand { text-transform: none; }
+      .featured .feat-eq { margin-top: .7rem; display: flex; align-items: flex-end; gap: 3px; height: 2rem; }
+      .featured .feat-eq i {
+        flex: 1 1 0; min-width: 4px; background: var(--gold); border-radius: 2px 2px 0 0;
+        transform-origin: bottom; animation: eqb 1s ease-in-out infinite;
+      }
+      .featured .feat-eq i:nth-child(3n) { animation-delay: .18s; }
+      .featured .feat-eq i:nth-child(4n) { animation-delay: .36s; }
+      .featured .feat-eq i:nth-child(5n) { animation-delay: .52s; }
+      .featured .feat-eq i:nth-child(1) { height: 45%; } .featured .feat-eq i:nth-child(2) { height: 80%; }
+      .featured .feat-eq i:nth-child(3) { height: 60%; } .featured .feat-eq i:nth-child(4) { height: 100%; }
+      .featured .feat-eq i:nth-child(5) { height: 55%; } .featured .feat-eq i:nth-child(6) { height: 90%; }
+      .featured .feat-eq i:nth-child(7) { height: 70%; } .featured .feat-eq i:nth-child(8) { height: 100%; }
+      .featured .feat-eq i:nth-child(9) { height: 50%; } .featured .feat-eq i:nth-child(10) { height: 85%; }
+      .featured .feat-eq i:nth-child(11) { height: 65%; } .featured .feat-eq i:nth-child(12) { height: 95%; }
+      .featured .feat-bars-note { margin: .65rem 0 0; color: var(--ink-dim); font-size: .88rem; line-height: 1.5; text-align: left; }
+      /* Vol. 10 playable preview row inside the featured section */
+      .featured .feat-track {
+        margin-top: .85rem; text-align: left;
+        border: 1px solid var(--panel-line); border-radius: 8px; background: var(--bg);
+      }
+      .featured .feat-track .feat-thumb {
+        width: 3.1rem; height: 3.1rem; flex: none;
+        border-radius: 5px; object-fit: cover; background: #000;
+      }
+      .featured .feat-kicker {
+        margin: 0; font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+        letter-spacing: .14em; text-transform: uppercase; font-size: .74rem; color: var(--gold);
+      }
+      .featured .feat-badge {
+        display: inline-block; margin: 1rem 0 0;
+        font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+        letter-spacing: .22em; text-transform: uppercase; font-size: .92rem;
+        color: var(--on-gold); background: var(--gold);
+        padding: .55rem 1.15rem .5rem; border-radius: 4px;
+        border: 2px solid var(--gold-deep);
+        box-shadow: 0 4px 16px var(--play-shadow);
+      }
+      .featured .feat-name {
+        margin: .35rem 0 0; font-weight: 900; font-style: italic;
+        font-size: clamp(3rem, 11vw, 5.2rem); line-height: .95;
+        letter-spacing: -.01em; text-transform: uppercase;
+      }
+      .featured .feat-headline { margin: .55rem 0 0; font-weight: 700; font-style: italic; font-size: 1.08rem; color: var(--gold); }
+      .featured .feat-sub { margin: .7rem auto 0; color: var(--ink-dim); font-size: .97rem; line-height: 1.55; max-width: 34rem; }
+      @media (min-width: 52rem) { .featured .feat-sub { margin-left: 0; margin-right: 0; } }
+      .featured .feat-contact { margin: 1.15rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+      @media (min-width: 52rem) { .featured .feat-contact { justify-content: flex-start; } }
+      .featured .feat-contact a, .site-foot .contact-line a {
+        color: var(--gold); font-weight: 700; text-decoration: none;
+      }
+      .featured .feat-contact a:hover, .featured .feat-contact a:focus-visible,
+      .site-foot .contact-line a:hover, .site-foot .contact-line a:focus-visible { text-decoration: underline; }
+      .featured .feat-book {
+        display: inline-flex; align-items: center; gap: .5rem;
+        border: 1px solid var(--panel-line); border-radius: 999px;
+        padding: .7rem 1.1rem; min-height: 3rem; font-size: .95rem;
+        background: var(--bg-raise);
+      }
+
+      /* ---------- Footer / contact ---------- */
+      .site-foot {
+        border-top: 1px solid var(--panel-line);
+        padding: 1.6rem 0 2.2rem; text-align: center;
+      }
+      .site-foot .contact-line { margin: .5rem 0 0; color: var(--ink-dim); font-size: .95rem; line-height: 1.6; }
+      .site-foot .contact-line .sep { margin: 0 .45rem; color: var(--ink-faint); }
+      .label-line { margin: 1.4rem 0 0; color: var(--ink-faint); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; font-family: "Archivo Narrow", sans-serif; font-weight: 600; }
+      .byline-line { margin: .45rem 0 0; color: var(--ink-faint); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; font-family: "Archivo Narrow", sans-serif; font-weight: 600; }
+      .byline-line strong { color: var(--gold); font-weight: 700; }
+
+      /* ---------- Player bar ---------- */
+      .playerbar {
+        /* Fixed to the bottom of the screen: press play on any cover and
+           the controls stay in reach while the music runs. The body
+           padding above keeps it from ever covering page content. */
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        background: var(--bar-bg);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--panel-line);
+        box-shadow: 0 -8px 28px rgba(0,0,0,.28);
+        padding: .55rem .8rem calc(.55rem + env(safe-area-inset-bottom));
+      }
+      .playerbar .pb-in { max-width: 76rem; margin: 0 auto; display: flex; align-items: center; gap: .8rem; }
+      .pb-thumb { width: 3.4rem; height: 3.4rem; border-radius: 6px; object-fit: cover; flex: none; background: #000; }
+      .pb-info { flex: 1 1 auto; min-width: 0; }
+      .pb-title { font-weight: 800; font-size: .98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pb-sub { color: var(--ink-dim); font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pb-controls { display: flex; align-items: center; gap: .3rem; flex: none; }
+      .pb-btn {
+        width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; cursor: pointer;
+        background: transparent; color: var(--ink);
+        display: flex; align-items: center; justify-content: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .pb-btn svg { width: 1.45rem; height: 1.45rem; display: block; }
+      .pb-btn:hover { background: var(--track-hover); }
+      .pb-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+      .pb-btn.main { background: var(--gold); color: var(--on-gold); width: 3.1rem; height: 3.1rem; }
+      .pb-btn.main svg { width: 1.6rem; height: 1.6rem; }
+      .pb-btn.main .ic-pause, .playerbar.is-playing .pb-btn.main .ic-play { display: none; }
+      .playerbar.is-playing .pb-btn.main .ic-pause { display: block; }
+      .pb-seek { display: flex; align-items: center; gap: .55rem; flex: 2 1 12rem; min-width: 0; }
+      .pb-time { font-family: "Archivo Narrow", sans-serif; font-weight: 600; font-size: .82rem; color: var(--ink-dim); min-width: 2.4rem; text-align: center; }
+      .pb-vol { display: none; align-items: center; gap: .4rem; flex: none; color: var(--ink-dim); }
+      .pb-vol svg { width: 1.15rem; height: 1.15rem; }
+      @media (min-width: 56rem) { .pb-vol { display: flex; } }
+
+      input[type="range"] {
+        -webkit-appearance: none; appearance: none;
+        height: 2rem; background: transparent; cursor: pointer; flex: 1 1 auto; min-width: 3rem; margin: 0;
+      }
+      input[type="range"]::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: var(--panel-line); }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none;
+        width: 15px; height: 15px; border-radius: 50%; background: var(--gold);
+        margin-top: -5px; border: 0; box-shadow: 0 1px 5px rgba(0,0,0,.4);
+      }
+      input[type="range"]::-moz-range-track { height: 5px; border-radius: 3px; background: var(--panel-line); }
+      input[type="range"]::-moz-range-progress { height: 5px; border-radius: 3px; background: var(--gold); }
+      input[type="range"]::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; background: var(--gold); border: 0; }
+      .pb-vol input[type="range"] { width: 5.5rem; flex: none; }
+      /* Slim progress line along the top edge of the bar (phone layout). */
+      .pb-progress { display: none; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--panel-line); }
+      .pb-progress i { display: block; height: 100%; width: 0%; background: var(--gold); }
+      @media (max-width: 40rem) {
+        /* One compact row on phones — thumb, title, controls — with the
+           seek slider traded for the progress line, so the bar stays
+           short and never swallows the bottom of the screen. */
+        .pb-seek { display: none; }
+        .pb-progress { display: block; }
+        .playerbar .pb-in { flex-wrap: nowrap; }
+        .pb-thumb { width: 3rem; height: 3rem; }
+      }
+
+      /* ---------- Card gate (the locking system) ----------
+         Three states, decided once from the URL hash:
+           · free  — no card: only "4 Tha Ride" is open.
+           · card  — a $1 card hash: that one song opens too.
+           · all   — #all-access: everything opens, listen-only. */
+      .gate-banner {
+        margin: 1rem 0 0; display: flex; align-items: center; gap: .85rem;
+        background: var(--panel); border: 2px solid var(--gold-deep); border-radius: 10px;
+        padding: .95rem 1.05rem;
+      }
+      .gate-banner[hidden] { display: none; }
+      .gate-banner .gb-icon {
+        flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+        background: var(--gold); color: var(--on-gold);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .gate-banner .gb-icon svg { width: 1.35rem; height: 1.35rem; display: block; }
+      .gate-banner .gb-text { flex: 1 1 auto; min-width: 0; }
+      .gate-banner .gb-title { display: block; font-weight: 900; font-size: 1.12rem; line-height: 1.2; }
+      .gate-banner .gb-sub { display: block; margin-top: .2rem; color: var(--ink-dim); font-size: .9rem; line-height: 1.45; }
+      .gate-banner .gb-sub strong { color: var(--gold); }
+      /* The album holding an open song gets the gold ring; a fully
+         locked album goes grey — cover and title stay visible. */
+      .album.is-open-card { border-color: var(--gold-deep); box-shadow: 0 0 0 1px var(--gold-deep); }
+      .album.is-locked-card .cover img { filter: grayscale(.9); opacity: .5; }
+      .album.is-locked-card .album-head, .album.is-locked-card .story { opacity: .72; }
+      .album.is-locked-card .cover-play { cursor: not-allowed; }
+      .album.is-locked-card .cover-play .disc { background: var(--ink-faint); color: var(--bg); box-shadow: none; }
+      .album.is-locked-card .cover-play:hover .disc, .album.is-locked-card .cover-play:focus-visible .disc { transform: none; }
+      .track.is-locked { opacity: .55; cursor: not-allowed; }
+      .track.is-locked:hover { background: transparent; }
+      .track.is-locked .t-title { color: var(--ink-dim); }
+      .track.is-locked .t-state { color: var(--ink-faint); }
+      .track.is-locked .t-state svg { display: block; }
+      .track.is-open { background: var(--track-active); }
+      .lock-note {
+        flex: 1 1 auto; min-width: 0;
+        display: inline-flex; align-items: center; gap: .32rem;
+        font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+        letter-spacing: .06em; text-transform: uppercase; font-size: .7rem; line-height: 1.3;
+        color: var(--ink-faint);
+      }
+      .lock-note svg { width: .95rem; height: .95rem; display: block; flex: none; }
+      .open-note {
+        flex: none; display: inline-flex; align-items: center; gap: .32rem;
+        font-family: "Archivo Narrow", sans-serif; font-weight: 700;
+        letter-spacing: .08em; text-transform: uppercase; font-size: .7rem; color: var(--gold);
+      }
+      .pb-btn.locked-off { opacity: .35; cursor: default; }
+      .pb-btn.locked-off:hover { background: transparent; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .eq i, .featured .feat-eq i, .album.is-live.is-playing .live-chip .dot { animation: none; }
+        .cover-play .disc { transition: none; }
+      }
+
+      /* Phones: tighten the header stack so the whole jump nav —
+         including the last link — stays clear of the fixed player bar
+         in the first screenful. Kept last so it wins the cascade over
+         the base header rules above. */
+      @media (max-width: 40rem) {
+        .intro { padding-top: .9rem; }
+        .intro .masthead { margin-bottom: .45rem; padding-bottom: .35rem; }
+        .intro h1 { font-size: 1.85rem; }
+        .brand-logo-top { margin-top: .35rem; }
+        .brand-logo-top img { width: min(400px, 32vw); }
+        .playall-row { margin-top: .5rem; row-gap: .5rem; }
+        .playall { padding-top: .62rem; padding-bottom: .62rem; }
+        .playall-hint { font-size: .84rem; line-height: 1.4; }
+        .advisory { padding-top: .4rem; padding-bottom: .42rem; }
+        .advisory .adv-main { font-size: .82rem; }
+        .advisory .adv-sub { margin-top: .22rem; }
+        .volnav { margin-top: .4rem; gap: .28rem; }
+        .volnav a { padding: .2rem .55rem; font-size: .74rem; }
+        /* The gate banner shows for every visitor, so on phones it
+           runs compact — smaller icon and type, tighter padding — to
+           keep the whole jump nav clear of the player bar. */
+        .gate-banner { margin-top: .5rem; padding: .4rem .75rem; gap: .6rem; }
+        .gate-banner .gb-icon { width: 1.9rem; height: 1.9rem; }
+        .gate-banner .gb-icon svg { width: 1.05rem; height: 1.05rem; }
+        .gate-banner .gb-title { font-size: .98rem; }
+        .gate-banner .gb-sub { font-size: .8rem; line-height: 1.34; margin-top: .1rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="advisory" role="note" aria-label="Parental advisory: explicit content, 18 plus only">
+      <div class="adv-row">
+        <span class="adv-age">18+</span>
+        <span class="adv-main">Parental Advisory <span class="adv-gold">— Explicit Content</span></span>
+      </div>
+      <p class="adv-sub"><span>Explicit Lyrics</span><span>Not Suitable for Children</span><span>Listener Discretion Is Advised</span></p>
+    </div>
+    <div class="wrap">
+      <header class="intro">
+        <div class="masthead">
+          <span class="paper">American Black News Weekly</span>
+          <span class="dept">Cover Story · The Music Pages</span>
+        </div>
+        <p class="artist">Rob Villin · San Diego to Las Vegas</p>
+        <h1>The Lost Tapes</h1>
+        <p class="counts"><strong>10 Volumes</strong> · <strong>23 Tracks</strong> · Plus the standalone single</p>
+        <div class="brand-logo-top">
+          <img src="assets/logo-wordmark.png" alt="Beagle Boyz Entertainment — gold graffiti wordmark with crown, founded by Rob Villin" />
+        </div>
+        <div class="playall-row">
+          <button class="playall" id="btnPlayAll" type="button" aria-label="Play 4 Tha Ride — the free open song">
+            <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13c0 .8.9 1.3 1.6.9l10-6.5c.6-.4.6-1.4 0-1.8l-10-6.5C8.9 4.2 8 4.7 8 5.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+            <span id="playAllLabel">Play — “4 Tha Ride” · Free</span>
+          </button>
+          <span class="playall-hint" id="playAllHint">“4 Tha Ride” is open free — press play. Every other song is locked — get the $1 card to unlock it.</span>
+        </div>
+        <div class="gate-banner" id="gateBanner" hidden role="status">
+          <span class="gb-icon" id="gateBannerIcon" aria-hidden="true"></span>
+          <span class="gb-text">
+            <span class="gb-title" id="gateBannerTitle"></span>
+            <span class="gb-sub" id="gateBannerSub"></span>
+          </span>
+        </div>
+        <nav class="volnav" aria-label="Jump to a volume">
+          <a href="#album-0">Vol. 1</a>
+          <a href="#album-1">Vol. 2</a>
+          <a href="#album-2">Vol. 3</a>
+          <a href="#album-3">Vol. 4</a>
+          <a href="#album-4">Vol. 5</a>
+          <a href="#album-5">Vol. 6</a>
+          <a href="#album-6" class="new">Vol. 7 · New</a>
+          <a href="#album-7" class="new">Vol. 8 · New</a>
+          <a href="#album-8" class="new">Vol. 9 · New</a>
+          <a href="#album-9" class="new">Vol. 10 · New</a>
+          <a href="#album-10" class="new">Single · Bluu Berry Man</a>
+          <a href="#cards">The Cards</a>
+          <a href="#yo-dot" class="new">Featured · Yo. Dot — “4 Tha Ride” · Vol. 10 Out Now</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <p class="lede">From San Diego blocks to Las Vegas neon, Rob Villin built Beagle Boyz Entertainment one tape at a time. <strong>THE LOST TAPES</strong> is the whole run — <strong>ten volumes, twenty-three tracks</strong> — set out here in order, closing with the standalone single “Bluu Berry Man,” which belongs to no volume. One song rides free for everybody — “4 Tha Ride,” Vol. 10. Every other record opens with its card: scan the card, and that song unlocks right here — to play and to download.</p>
+      </header>
+
+      <section class="freestyle" aria-label="Rob Villin videos — the freestyle and the Do'$ and Don't$ official video">
+        <div class="fs-grid">
+          <div class="fs-panel">
+            <p class="fs-kicker">Beagle Boyz Entertainment · On Camera</p>
+            <h2>Rob Villin Freestyle</h2>
+            <p class="fs-sub">Black and white, straight off the top — Rob Villin spitting in the mugshot frame. Press play.</p>
+            <div class="fs-video">
+              <video controls playsinline preload="metadata" src="assets/rob-villin-freestyle.mp4" aria-label="Rob Villin Freestyle — black-and-white freestyle video clip"></video>
+            </div>
+          </div>
+          <div class="fs-panel">
+            <p class="fs-kicker">Beagle Boyz Entertainment · Official Video</p>
+            <h2>Do'$ &amp; Don't$ (Official Video)</h2>
+            <p class="fs-sub">The official video — Rob Villin's real performance, the Vol. 9 closer on screen. Press play.</p>
+            <div class="fs-video">
+              <video controls playsinline preload="none" poster="assets/video-dos-and-donts-poster.jpg" src="assets/video-dos-and-donts.mp4" aria-label="Do'$ and Don't$ — the official music video: Rob Villin's real performance video"></video>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main class="grid" id="grid" aria-label="The Lost Tapes albums"></main>
+
+      <section class="ladder" id="cards" aria-label="The cards — how the songs unlock">
+        <div class="lad-head">
+          <p class="lad-kicker">Beagle Boyz Entertainment · The Cards</p>
+          <h2>How the Music Opens</h2>
+          <p class="lad-sub">Every card carries a QR code that lands right here. Scan it and the page knows which card you hold — no accounts, no codes to type.</p>
+        </div>
+        <ol class="lad-steps">
+          <li class="lad-step">
+            <span class="lad-price">Free</span>
+            <span class="lad-name">The open song</span>
+            <span class="lad-desc">“4 Tha Ride” (Vol. 10) plays free for everybody, right on this page — no card needed.</span>
+          </li>
+          <li class="lad-step">
+            <span class="lad-price">$1</span>
+            <span class="lad-name">One song, yours</span>
+            <span class="lad-desc">Each $1 card unlocks its own song — scan it and that song plays <em>and</em> downloads, on top of the free song.</span>
+          </li>
+          <li class="lad-step">
+            <span class="lad-price">$5</span>
+            <span class="lad-name">All-access card</span>
+            <span class="lad-desc">Unlocks all 23 tracks to listen to on this page. Downloads stay with each song's own $1 card.</span>
+          </li>
+          <li class="lad-step">
+            <span class="lad-price">$9</span>
+            <span class="lad-name">Own the album</span>
+            <span class="lad-desc">The full album to own — <a href="https://robvillin.bandcamp.com/album/the-lost-tapes" target="_blank" rel="noopener">THE LOST TAPES on Bandcamp</a>.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="featured" id="yo-dot" aria-label="Featured artist — Yo. Dot — from Milwaukee to Vegas — featuring The Lost Tapes Vol. 10, 4 Tha Ride, as a playable preview">
+        <div class="feat-panel">
+          <div class="feat-photo">
+            <img src="assets/yo-dot-combined.jpg" alt="Yo. Dot — both covers side by side: Volume One, the watercolor cover — Yo. Dot in a black tracksuit sitting on outdoor steps, YO. DOT Bar$ across the top and FROM MILWAUKEE TO VEGAS in dripping gold graffiti lettering — beside Volume Two: Yo. Dot in an orange puffer jacket and gold chains at the Welcome to Las Vegas sign, standing in front of the black Tahoe wrapped in gold splatter carrying Yo Dot BaR$ and the Beagle Boyz Entertainment logo, Milwaukee to Vegas on the side" loading="lazy" />
+          </div>
+          <div class="feat-body">
+            <p class="feat-kicker">Beagle Boyz Entertainment · Featured Artist</p>
+            <h2 class="feat-name">Yo. Dot BaR$</h2>
+            <p class="feat-route"><span class="from">From</span> <span class="city">Milwaukee</span> <span class="arrow" aria-hidden="true">→</span> <span class="city">Vegas</span></p>
+            <div><span class="feat-badge">Out Now — Vol. 10</span></div>
+            <p class="feat-headline">“4 Tha Ride” — The Lost Tapes Vol. 10</p>
+            <p class="feat-sub">Milwaukee battle-rap artist — the first artist signed to Beagle Boyz Entertainment.</p>
+            <div class="feat-bars" aria-label="Yo. Dot — 4 Tha Ride — The Lost Tapes Vol. 10 — playable preview">
+              <p class="feat-bars-label"><span>Yo. Dot · <span class="bars-brand">Bar$</span></span><span>Vol. 10 · Preview</span></p>
+              <div class="track feat-track" id="featTrack" role="button" tabindex="0" aria-label="Play 4 Tha Ride — The Lost Tapes Vol. 10">
+                <img class="feat-thumb" src="assets/vol10.jpg" alt="" />
+                <span class="t-main"><span class="t-title">4 Tha Ride</span><span class="t-feat">Yo Dot BaR$ &amp; Rob T.M.F. Villin · The Lost Tapes Vol. 10</span></span>
+                <span class="t-state"><svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13c0 .8.9 1.3 1.6.9l10-6.5c.6-.4.6-1.4 0-1.8l-10-6.5C8.9 4.2 8 4.7 8 5.5z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+                <span class="t-time">2:40</span>
+                <span class="open-note" id="featOpenNote">Free · Open</span>
+                <a class="dl" id="featDl" href="assets/vol10-1-4-tha-ride.mp3" download="Yo Dot BaR$ &amp; Rob T.M.F. Villin - 4 Tha Ride.mp3" aria-label="Download 4 Tha Ride MP3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5v10.2l3-3 1.5 1.6L12 16.8l-4.5-4.5L9 10.7l3 3V3.5h0zm-6.5 14h13V20h-13v-2.5z"/></svg></a>
+              </div>
+              <div class="feat-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="feat-bars-note">“4 Tha Ride” is open free for everybody — press play. It is also the full Vol. 10 card in the albums above.</p>
+            </div>
+            <div class="feat-contact">
+              <span class="feat-book">Bookings &amp; features — <a href="mailto:rbv702@gmail.com">rbv702@gmail.com</a></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="merch-feature" aria-label="Lighters and rolling trays for Volumes 7, 8 and 9">
+        <div class="mf-head">
+          <p class="mf-kicker">American Black News Weekly · The Merch Pages</p>
+          <h2>Lighters &amp; Rolling Trays</h2>
+          <p class="mf-sub">The series did not stop at the music. The three newest volumes — <strong>Hip-Hop</strong>, <strong>Everybody Know</strong> and <strong>Do'$ &amp; Don't$</strong> — each carry their own lighter and rolling tray, one design per volume, Beagle Boyz Entertainment, Las Vegas.</p>
+        </div>
+        <figure>
+          <img src="assets/merch-lighters-trays.webp" alt="Rob Villin merch lineup — lighters and rolling trays for Everybody Know, Do's and Don'ts, and Hip-Hop, each printed with Rob Villin's portrait for its volume" loading="lazy" />
+          <figcaption><strong>Custom · Collectible · Limited run.</strong> Press play on Vol. 7, 8 or 9 above to hear the record behind each design.</figcaption>
+        </figure>
+      </section>
+
+      <div class="brand-logo-foot">
+        <img src="assets/logo-wordmark.png" alt="Beagle Boyz Entertainment — gold graffiti wordmark with crown, founded by Rob Villin" />
+      </div>
+
+      <footer class="site-foot" id="contact">
+        <p class="label-line">Beagle Boyz Entertainment · Las Vegas, Nevada</p>
+        <p class="contact-line"><a href="mailto:rbv702@gmail.com">rbv702@gmail.com</a></p>
+        <p class="byline-line">Words &amp; Presentation — <strong>American Black News Weekly</strong></p>
+      </footer>
+    </div>
+
+    <div class="playerbar" id="playerbar">
+      <div class="pb-progress" aria-hidden="true"><i id="pbProgressFill"></i></div>
+      <div class="pb-in">
+        <img class="pb-thumb" id="pbThumb" src="assets/vol10.jpg" alt="" />
+        <div class="pb-info">
+          <div class="pb-title" id="pbTitle">4 Tha Ride</div>
+          <div class="pb-sub" id="pbSub">The Lost Tapes Vol. 10 — free for everybody · press play</div>
+        </div>
+        <div class="pb-controls">
+          <button class="pb-btn" id="btnPrev" type="button" aria-label="Previous track">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.2v14H6zM19 5.8v12.4c0 .8-.9 1.3-1.6.9L8.9 13a1.15 1.15 0 0 1 0-2l8.5-5.1c.7-.4 1.6.1 1.6.9z"/></svg>
+          </button>
+          <button class="pb-btn main" id="btnPlay" type="button" aria-label="Play or pause">
+            <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13c0 .8.9 1.3 1.6.9l10-6.5c.6-.4.6-1.4 0-1.8l-10-6.5C8.9 4.2 8 4.7 8 5.5z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+          </button>
+          <button class="pb-btn" id="btnNext" type="button" aria-label="Next track">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.8 5H18v14h-2.2zM5 5.8v12.4c0 .8.9 1.3 1.6.9l8.5-5.1a1.15 1.15 0 0 0 0-2L6.6 6.9C5.9 6.5 5 7 5 5.8z"/></svg>
+          </button>
+        </div>
+        <div class="pb-seek">
+          <span class="pb-time" id="tCur">0:00</span>
+          <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Seek through the current track" />
+          <span class="pb-time" id="tDur">0:00</span>
+        </div>
+        <div class="pb-vol">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6c.6.5 1.5.1 1.5-.7V6.1c0-.8-.9-1.2-1.5-.7L7.4 9.5H4zm12.2-4.9a7.5 7.5 0 0 1 0 14.8v-2.3a5.2 5.2 0 0 0 0-10.2V4.6zm-2 2.6v9.6a3.7 3.7 0 0 0 0-9.6z"/></svg>
+          <input type="range" id="vol" min="0" max="100" value="100" step="1" aria-label="Volume" />
+        </div>
+      </div>
+    </div>
+
+    <audio id="audio" preload="metadata"></audio>
+
+    <script>
+      "use strict";
+
+      var ICON_PLAY = '<svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13c0 .8.9 1.3 1.6.9l10-6.5c.6-.4.6-1.4 0-1.8l-10-6.5C8.9 4.2 8 4.7 8 5.5z"/></svg>';
+      var ICON_PAUSE = '<svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
+      var ICON_DL = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5v10.2l3-3 1.5 1.6L12 16.8l-4.5-4.5L9 10.7l3 3V3.5h0zm-6.5 14h13V20h-13v-2.5z"/></svg>';
+      var ICON_LOCK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a5 5 0 0 0-5 5V10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1V7.5a5 5 0 0 0-5-5zm-3 7.5V7.5a3 3 0 1 1 6 0V10H9z"/></svg>';
+      var ICON_KEY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.5 3a7.5 7.5 0 0 0-7.4 8.3L3 15.4V21h5.6v-3h3v-3h3l1.2-1.2A7.5 7.5 0 1 0 14.5 3zm1 4.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>';
+      var EQ = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+
+      var ALBUMS = [
+        {
+          vol: "Vol. 1", title: "The Lost Tapes", cover: "assets/vol1.jpg",
+          alt: "The Lost Tapes Vol. 1 cover — black and gold title card: The Lost Tapes, the Beagle Boyz Entertainment gold wordmark, Rob Villin, Vol. 1, BBE-001",
+          runtime: "10:53", catalog: "BBE-001",
+          story: "Where the series opens. “Da Lick” sets the tone — six minutes of Vegas hunger — with “Baby Dont....” and “Mamas House” closing the first chapter.",
+          tracks: [
+            { title: "Da Lick", feat: "", time: "6:15", src: "assets/vol1-1-da-lick.mp3", file: "Rob Villin - Da Lick.mp3" },
+            { title: "Baby Dont....", feat: "", time: "2:50", src: "assets/vol1-2-baby-dont.mp3", file: "Rob Villin - Baby Dont.mp3" },
+            { title: "Mamas House", feat: "", time: "1:48", src: "assets/vol1-3-mamas-house.mp3", file: "Rob Villin - Mamas House.mp3" }
+          ]
+        },
+        {
+          vol: "Vol. 2", title: "On My Grind", cover: "assets/vol2.jpg",
+          alt: "The Lost Tapes Vol. 2 cover — Rob Villin in a white tank top printed with a cartoon portrait of himself over gold Beagle Boyz lettering, on the Las Vegas Strip at night",
+          runtime: "8:31", catalog: "BBE-002",
+          story: "The grind in full. Ant Bo rides on the title cut, “Skrews Loose” turns the pressure up, and Shag G steps in to close the volume out.",
+          tracks: [
+            { title: "On My Grind", feat: "feat. Ant Bo", time: "2:06", src: "assets/vol2-1-on-my-grind.mp3", file: "Rob Villin - On My Grind.mp3" },
+            { title: "Skrews Loose", feat: "", time: "3:35", src: "assets/vol2-2-skrews-loose.mp3", file: "Rob Villin - Skrews Loose.mp3" },
+            { title: "Rob Villin and Shag G", feat: "", time: "2:49", src: "assets/vol2-3-shag-g.mp3", file: "Rob Villin and Shag G.mp3" }
+          ]
+        },
+        {
+          vol: "Vol. 3", title: "The Vault", cover: "assets/vol3.jpg",
+          alt: "The Lost Tapes Vol. 3 cover — Rob Villin in a black Beagle Boyz beanie and tee in front of a cracked-open vault spilling gold coins and bars",
+          runtime: "11:36", catalog: "BBE-003",
+          story: "Locked in. I Tru and J Kold trade verses across the first two cuts, and the Beagle Boyz crew record “Cop and Hold” cracks the vault to finish.",
+          tracks: [
+            { title: "Rob Villin and I Tru", feat: "", time: "2:12", src: "assets/vol3-1-i-tru.mp3", file: "Rob Villin and I Tru.mp3" },
+            { title: "Rob Villin and J Kold", feat: "", time: "3:58", src: "assets/vol3-2-j-kold.mp3", file: "Rob Villin and J Kold.mp3" },
+            { title: "Cop and Hold", feat: "Beagle Boyz", time: "5:26", src: "assets/vol3-3-cop-and-hold.mp3", file: "Beagle Boyz - Cop and Hold.mp3" }
+          ]
+        },
+        {
+          vol: "Vol. 4", title: "Beagle Boyz", cover: "assets/vol4.jpg",
+          alt: "The Lost Tapes Vol. 4 cover — black and gold title card: The Lost Tapes, the Beagle Boyz Entertainment gold wordmark, Rob Villin, Beagle Boyz, Vol. 4, BBE-004",
+          runtime: "11:44", catalog: "BBE-004",
+          story: "The crew volume. Grey Skyz and T Bone Da Pimp ride alongside on “On a Mission Ta Ball,” with “Showin Luv” and “Say Say” carrying the flag.",
+          tracks: [
+            { title: "On a Mission Ta Ball", feat: "feat. Grey Skyz & T Bone Da Pimp", time: "4:24", src: "assets/vol4-1-on-a-mission-ta-ball.mp3", file: "Beagle Boyz - On a Mission Ta Ball.mp3" },
+            { title: "Showin Luv", feat: "", time: "3:28", src: "assets/vol4-2-showin-luv.mp3", file: "Beagle Boyz - Showin Luv.mp3" },
+            { title: "Say Say", feat: "", time: "3:52", src: "assets/vol4-3-say-say.mp3", file: "Beagle Boyz - Say Say.mp3" }
+          ]
+        },
+        {
+          vol: "Vol. 5", title: "Lights Go Off", cover: "assets/vol5.jpg",
+          alt: "The Lost Tapes Vol. 5 cover — cartoon Rob Villin in an all-over-print Beagle Boyz hoodie patterned with beagles, with beagle paws and a gold chain, the Las Vegas skyline glowing behind him at night",
+          runtime: "11:03", catalog: "BBE-005",
+          story: "After hours. “Lights Go Off,” “You and Me” and “Here Now” — the night-shift chapter of the series, Strip glowing behind every bar.",
+          tracks: [
+            { title: "Lights Go Off", feat: "", time: "3:04", src: "assets/vol5-1-lights-go-off.mp3", file: "Beagle Boyz - Lights Go Off.mp3" },
+            { title: "You and Me", feat: "", time: "4:15", src: "assets/vol5-2-you-and-me.mp3", file: "Beagle Boyz - You and Me.mp3" },
+            { title: "Here Now", feat: "", time: "3:45", src: "assets/vol5-3-here-now.mp3", file: "Beagle Boyz - Here Now.mp3" }
+          ]
+        },
+        {
+          vol: "Vol. 6", title: "Idk Why", cover: "assets/vol6.jpg",
+          alt: "The Lost Tapes Vol. 6 cover — black and gold title card: The Lost Tapes, the Beagle Boyz Entertainment gold wordmark, Rob Villin, Idk Why, Vol. 6, BBE-006",
+          runtime: "12:54", catalog: "BBE-006",
+          story: "Three records deep now. “Idk Why” and “No Nigga” close out the original six — and “Tha Motto” takes the third slot: Spoety's record with Rob Villin on it, the single that now runs with the series.",
+          tracks: [
+            { title: "Idk Why", feat: "", time: "5:36", src: "assets/vol6-1-idk-why.mp3", file: "Beagle Boyz - Idk Why.mp3" },
+            { title: "No Nigga", feat: "", time: "3:03", src: "assets/vol6-2-no-nigga.mp3", file: "Beagle Boyz - No Nigga.mp3" },
+            { title: "Tha Motto", feat: "Spoety ft. Rob Villin", time: "4:16", src: "assets/vol6-3-tha-motto.mp3", file: "Spoety ft. Rob Villin - Tha Motto.mp3" }
+          ]
+        },
+        {
+          vol: "Vol. 7", title: "Hip-Hop", cover: "assets/vol7.jpg",
+          alt: "The Lost Tapes Vol. 7 cover, revamped edition — Rob Villin pointing at the camera in a black Beagle Boyz tee printed with gold musical notes, gold chains and rings, seen through cracked glass punched with bullet holes as smoke rolls across the frame, inside the black and gold series frame",
+          runtime: "2:23", catalog: "BBE-007",
+          story: "The comeback single, revamped for the collection — “Hip-Hop” behind cracked glass and drifting smoke, the Beagle Boyz notes tee and chains underneath, still pointing straight at the camera.",
+          merch: "assets/merch-vol7.webp",
+          merchAlt: "The Lost Tapes Vol. 7 product set — black tee, mug and keychain printed with the revamped Hip-Hop cover, smoke and bullet holes through cracked glass, with a Beagle Boyz hat and pen",
+          merchNote: "First-set product lineup — the revamped smoked-glass cover on the tee, mug and keychain, with the Beagle Boyz hat and pen.",
+          tracks: [
+            { title: "Hip-Hop", feat: "", time: "2:23", src: "assets/vol7-1-hip-hop.mp3", file: "Rob Villin - Hip-Hop.mp3" }
+          ]
+        },
+        {
+          vol: "Vol. 8", title: "Everybody Know", cover: "assets/vol8.jpg",
+          alt: "The Lost Tapes Vol. 8 cover — Rob Villin in a black hood printed with gold dollar signs, holding a fan of hundred-dollar bills in a Las Vegas club, champagne on ice behind him",
+          runtime: "2:52", catalog: "BBE-008",
+          story: "“Everybody Know” — cash fanned wide, bottles on ice, the Las Vegas sign burning behind him. The whole city already knows the name.",
+          merch: "assets/merch-vol8.webp",
+          merchAlt: "The Lost Tapes Vol. 8 product set — black tee, mug and keychain printed with the Everybody Know cover, with a Beagle Boyz hat and pen",
+          merchNote: "First-set product lineup — the Everybody Know cover on the tee, mug and keychain, with the Beagle Boyz hat and pen.",
+          tracks: [
+            { title: "Everybody Know", feat: "", time: "2:52", src: "assets/vol8-1-everybody-know.mp3", file: "Rob Villin - Everybody Know.mp3" }
+          ]
+        },
+        {
+          vol: "Vol. 9", title: "Do'$ & Don't$", cover: "assets/vol9.jpg",
+          alt: "The Lost Tapes Vol. 9 cover — Rob Villin in a black Beagle Boyz beanie with iced-out chains and a beagle pendant, holding a thick stack of cash in a Las Vegas club",
+          runtime: "2:48", catalog: "BBE-009",
+          story: "The rules of the game. “Do'$ &amp; Don't$” — beanie low, stack in hand, every do and every don't laid out plain. The latest word in the series.",
+          merch: "assets/merch-vol9.webp",
+          merchAlt: "The Lost Tapes Vol. 9 product set — black tee, mug and keychain printed with the Do's and Don'ts cover, with a Beagle Boyz hat and pen",
+          merchNote: "First-set product lineup — the Do'$ &amp; Don't$ cover on the tee, mug and keychain, with the Beagle Boyz hat and pen.",
+          tracks: [
+            { title: "Do'$ & Don't$", feat: "", time: "2:48", src: "assets/vol9-1-dos-and-donts.mp3", file: "Rob Villin - Do's & Don'ts.mp3" }
+          ]
+        },
+        {
+          vol: "Vol. 10", title: "4 Tha Ride", cover: "assets/vol10.jpg",
+          alt: "The Lost Tapes Vol. 10 cover — 4 Tha Ride: Yo Dot BaR$ in a red beanie and shades with iced-out chains, and Rob T.M.F. Villin in a blue hoodie holding a pool cue, both under the gold Beagle Boyz graffiti — Milwaukee 2 Vegas",
+          runtime: "2:40", catalog: "BBE-010",
+          artist: "Yo Dot BaR$ & Rob T.M.F. Villin",
+          story: "The tenth volume. “4 Tha Ride” — Yo Dot BaR$ &amp; Rob T.M.F. Villin trading verses under the Beagle Boyz banner, running the route — NY · ATL · MKE · CHI · MS · TX · LV · CA. Catalogue BBE-010.",
+          tracks: [
+            { title: "4 Tha Ride", feat: "Yo Dot BaR$ & Rob T.M.F. Villin", time: "2:40", src: "assets/vol10-1-4-tha-ride.mp3", file: "Yo Dot BaR$ & Rob T.M.F. Villin - 4 Tha Ride.mp3" }
+          ]
+        },
+        {
+          vol: "Single", title: "Bluu Berry Man", cover: "assets/bluu-berry-man.jpg",
+          alt: "Bluu Berry Man — standalone single cover: framed black and gold title card with no photo — ROB VILLIN across the top, the Beagle Boyz Entertainment wordmark in gold at the center, BLUU BERRY MAN in gold lettering, Standalone Single, and the Parental Advisory badge",
+          runtime: "1:47", standalone: true, kicker: "Standalone Single",
+          story: "The one that stands alone. “Bluu Berry Man” belongs to no volume — it runs as its own single, the twenty-third track in the collection.",
+          tracks: [
+            { title: "Bluu Berry Man", feat: "", time: "1:47", src: "assets/bluu-berry-man.mp3", file: "Rob Villin - Bluu Berry Man.mp3" }
+          ]
+        }
+      ];
+
+      /* Flat playlist across all ten volumes plus the standalone
+         single, in album order — 23 tracks in all. */
+      var FLAT = [];
+      ALBUMS.forEach(function (album, ai) {
+        album.tracks.forEach(function (track, ti) {
+          FLAT.push({ album: ai, track: ti });
+        });
+      });
+      function flatIndexOf(ai, ti) {
+        for (var i = 0; i < FLAT.length; i++) {
+          if (FLAT[i].album === ai && FLAT[i].track === ti) return i;
+        }
+        return -1;
+      }
+      function albumOf(flatIdx) { return ALBUMS[FLAT[flatIdx].album]; }
+      function trackOf(flatIdx) { var f = FLAT[flatIdx]; return ALBUMS[f.album].tracks[f.track]; }
+
+      /* ================================================================
+         THE GATE — Rob's final rule, decided once from the URL hash.
+
+         · No hash (default visitor): ONLY "4 Tha Ride" (Vol. 10 —
+           Yo. Dot ft. Rob Villin) is open. It is the free extra for
+           every visitor. Every other track is locked: cover and title
+           stay visible, the play button shows a lock, and the track
+           can neither play nor download.
+         · A $1 card hash — #vol{n}-{track-slug}, e.g. #vol1-da-lick —
+           unlocks ONLY that one song, on top of the free song. That
+           song can play AND download. The player auto-opens on it, so
+           a card scan lands right on the song it bought.
+         · #all-access (the $5 card): ALL tracks unlock to LISTEN to
+           on this page. Downloads stay with each song's own $1 card.
+
+         The player queue is built from the unlocked set only — Play
+         All, next/previous and auto-advance never touch a locked song.
+         ================================================================ */
+      function slugifyTitle(text) {
+        return String(text).toLowerCase()
+          .replace(/['\u2019]/g, "")
+          .replace(/&/g, " and ")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+      }
+      /* Every track answers to two hash keys: one slugified from its
+         title ("Da Lick" -> vol1-da-lick) and one from its audio file
+         name (vol2-3-shag-g.mp3 -> vol2-shag-g). */
+      var SLUG_TO_FLAT = {};
+      ALBUMS.forEach(function (album, ai) {
+        album.tracks.forEach(function (track, ti) {
+          var flatIdx = flatIndexOf(ai, ti);
+          if (album.standalone) {
+            /* The standalone single answers to its own card keys —
+               #single-bluu-berry-man and #bluu-berry-man — not a
+               volume key, since it belongs to no volume. */
+            SLUG_TO_FLAT["single-" + slugifyTitle(track.title)] = flatIdx;
+            SLUG_TO_FLAT[slugifyTitle(track.title)] = flatIdx;
+            return;
+          }
+          var volKey = "vol" + (ai + 1) + "-";
+          SLUG_TO_FLAT[volKey + slugifyTitle(track.title)] = flatIdx;
+          var fileSlug = String(track.src).split("/").pop().replace(/\.mp3$/i, "").split("-").slice(2).join("-");
+          if (fileSlug) SLUG_TO_FLAT[volKey + fileSlug] = flatIdx;
+        });
+      });
+
+      var FREE_FLAT = (typeof SLUG_TO_FLAT["vol10-4-tha-ride"] === "number")
+        ? SLUG_TO_FLAT["vol10-4-tha-ride"] : FLAT.length - 1;
+
+      var GATE = "free";        /* "free" | "card" | "all" */
+      var CARD_FLAT = -1;       /* the $1 card's song, when GATE is "card" */
+      (function readGate() {
+        var hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+        if (hash === "all-access" || hash === "allaccess") { GATE = "all"; return; }
+        if (hash && Object.prototype.hasOwnProperty.call(SLUG_TO_FLAT, hash)) {
+          CARD_FLAT = SLUG_TO_FLAT[hash];
+          GATE = "card";
+        }
+      })();
+
+      /* ---------- Analytics (invisible counters) ----------
+         Fire-and-forget CounterAPI increments: page views, card and
+         all-access unlocks, and (below) each track as it starts to
+         play. Nothing is shown on the page, and a failed counter call
+         never blocks or delays playback or page use. */
+      var ANALYTICS_NAMESPACE = "beagleboyz-losttapes";
+      function countAnalytics(counter) {
+        try {
+          fetch("https://api.counterapi.dev/v2/" + ANALYTICS_NAMESPACE + "/" + counter + "/up", { method: "GET", keepalive: true })
+            .catch(function () { /* analytics must never get in the way */ });
+        } catch (e) { /* analytics must never get in the way */ }
+      }
+      /* Each track's counter slug is its lock-system key — the title
+         slug under its volume (vol1-da-lick), or single-… for the
+         standalone single. */
+      var TRACK_COUNTER_SLUGS = [];
+      ALBUMS.forEach(function (album, ai) {
+        album.tracks.forEach(function (track, ti) {
+          TRACK_COUNTER_SLUGS[flatIndexOf(ai, ti)] = album.standalone
+            ? "single-" + slugifyTitle(track.title)
+            : "vol" + (ai + 1) + "-" + slugifyTitle(track.title);
+        });
+      });
+      countAnalytics("beagleboyz-views");
+      if (GATE === "all") countAnalytics("unlock-all");
+      else if (GATE === "card") countAnalytics("unlock-single");
+
+      function isUnlocked(flatIdx) {
+        if (GATE === "all") return true;
+        if (flatIdx === FREE_FLAT) return true;
+        return GATE === "card" && flatIdx === CARD_FLAT;
+      }
+      /* Downloads ride with the $1 card and with the free extra.
+         All-access is listen-only on the page. */
+      function canDownload(flatIdx) {
+        if (GATE === "all") return false;
+        return isUnlocked(flatIdx);
+      }
+      /* The queue: unlocked songs only, in playlist order. */
+      var QUEUE = [];
+      for (var qi = 0; qi < FLAT.length; qi++) { if (isUnlocked(qi)) QUEUE.push(qi); }
+      /* The song the player opens on: the card's song when a card
+         brought the visitor here, otherwise the free song. Under
+         all-access the player starts cold on Play All. */
+      var PRIMARY_FLAT = GATE === "card" ? CARD_FLAT : FREE_FLAT;
+      function albumHasUnlocked(ai) {
+        for (var i = 0; i < FLAT.length; i++) {
+          if (FLAT[i].album === ai && isUnlocked(i)) return true;
+        }
+        return false;
+      }
+      function firstUnlockedInAlbum(ai) {
+        for (var i = 0; i < FLAT.length; i++) {
+          if (FLAT[i].album === ai && isUnlocked(i)) return i;
+        }
+        return -1;
+      }
+      var LOCK_NOTE = "Locked — get the $1 card to unlock this song";
+
+      /* ---------- DOM handles ---------- */
+      var audio = document.getElementById("audio");
+      var grid = document.getElementById("grid");
+      var playerbar = document.getElementById("playerbar");
+      var pbThumb = document.getElementById("pbThumb");
+      var pbTitle = document.getElementById("pbTitle");
+      var pbSub = document.getElementById("pbSub");
+      var seek = document.getElementById("seek");
+      var pbProgressFill = document.getElementById("pbProgressFill");
+      var volSlider = document.getElementById("vol");
+      var tCur = document.getElementById("tCur");
+      var tDur = document.getElementById("tDur");
+      var playAllLabel = document.getElementById("playAllLabel");
+      var playAllBtn = document.getElementById("btnPlayAll");
+
+      var current = -1;      /* index into FLAT, -1 = nothing loaded */
+      var seeking = false;
+
+      function fmt(sec) {
+        if (!isFinite(sec) || sec < 0) sec = 0;
+        sec = Math.floor(sec);
+        return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+      }
+
+      /* ---------- Build the album cards (gate state baked in) ---------- */
+      ALBUMS.forEach(function (album, ai) {
+        var card = document.createElement("section");
+        var albumOpen = albumHasUnlocked(ai);
+        card.className = "album " + (albumOpen ? "is-open-card" : "is-locked-card");
+        card.id = "album-" + ai;
+        card.setAttribute("aria-label", "The Lost Tapes " + album.vol + " — " + album.title);
+
+        var trackItems = "";
+        album.tracks.forEach(function (track, ti) {
+          var flatIdx = flatIndexOf(ai, ti);
+          var open = isUnlocked(flatIdx);
+          var rowAria, stateHtml, tailHtml;
+          if (open) {
+            rowAria = "Play " + track.title;
+            stateHtml = ICON_PLAY + ICON_PAUSE + EQ;
+            var noteText = "";
+            if (GATE !== "all") {
+              noteText = (GATE === "card" && flatIdx === CARD_FLAT) ? "Your card song" : "Free · Open";
+            }
+            tailHtml =
+              (noteText ? '<span class="open-note">' + noteText + '</span>' : '') +
+              (canDownload(flatIdx)
+                ? '<a class="dl" href="' + track.src + '" download="' + track.file + '" aria-label="Download ' + track.title + ' MP3">' + ICON_DL + '</a>'
+                : '');
+          } else {
+            rowAria = track.title + " — " + LOCK_NOTE + ". The $5 all-access card unlocks every song.";
+            stateHtml = ICON_LOCK;
+            tailHtml = '<span class="lock-note">' + ICON_LOCK + '<span>' + LOCK_NOTE + '</span></span>';
+          }
+          trackItems +=
+            '<li>' +
+              '<div class="track' + (open ? " is-open" : " is-locked") + '" role="button"' +
+                (open ? ' tabindex="0"' : ' tabindex="-1" aria-disabled="true"') +
+                ' data-flat="' + flatIdx + '" aria-label="' + rowAria + '">' +
+                '<span class="num">' + (ti + 1) + '</span>' +
+                '<span class="t-main"><span class="t-title">' + track.title + '</span>' +
+                (track.feat ? '<span class="t-feat">' + track.feat + '</span>' : '') +
+                '</span>' +
+                '<span class="t-state">' + stateHtml + '</span>' +
+                '<span class="t-time">' + track.time + '</span>' +
+                tailHtml +
+              '</div>' +
+            '</li>';
+        });
+
+        var merchHtml = "";
+        if (album.merch) {
+          merchHtml =
+            '<figure class="merch">' +
+              '<img src="' + album.merch + '" alt="' + album.merchAlt + '" loading="eager" decoding="async" />' +
+              '<figcaption><span class="merch-tag">Merch</span>' + album.merchNote + '</figcaption>' +
+            '</figure>';
+        }
+
+        var coverBtnAria = albumOpen
+          ? "Play The Lost Tapes " + album.vol + " — " + album.title
+          : "Locked — The Lost Tapes " + album.vol + " — " + album.title + ". " + LOCK_NOTE + ", or open every song with the $5 all-access card. “4 Tha Ride” is open free.";
+        var discHtml = albumOpen ? ICON_PLAY + ICON_PAUSE : ICON_LOCK;
+        var tagHtml = albumOpen
+          ? '<span class="tag-play">Play ' + album.vol + '</span><span class="tag-pause">Pause</span>'
+          : '<span class="tag-play">Locked</span>';
+
+        card.innerHTML =
+          '<div class="cover">' +
+            '<img src="' + album.cover + '" alt="' + album.alt + '"' + (ai < 3 ? ' loading="eager"' : ' loading="lazy"') + ' />' +
+            '<span class="live-chip"><span class="dot"></span>Now playing</span>' +
+            '<button class="cover-play" type="button" data-album="' + ai + '" aria-label="' + coverBtnAria + '">' +
+              '<span class="play-tag">' + tagHtml + '</span>' +
+              '<span class="disc">' + discHtml + '</span>' +
+            '</button>' +
+            '<span class="pa-badge" aria-hidden="true"><span class="pa-top">Parental Advisory</span><span class="pa-main">Explicit Content</span></span>' +
+          '</div>' +
+          '<div class="album-progress" aria-hidden="true"><i></i></div>' +
+          '<div class="album-head">' +
+            '<p class="vol">' + (album.kicker ? album.kicker : 'The Lost Tapes · ' + album.vol) + '</p>' +
+            '<h2>' + album.title + '</h2>' +
+            '<p class="meta">' + album.tracks.length + (album.tracks.length === 1 ? ' track' : ' tracks') + ' · ' + album.runtime + (album.catalog ? ' · ' + album.catalog : '') + '</p>' +
+            (album.story ? '<p class="story">' + album.story + '</p>' : '') +
+          '</div>' +
+          '<ol class="tracks">' + trackItems + '</ol>' + merchHtml;
+
+        grid.appendChild(card);
+      });
+
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".album"));
+      var trackRows = Array.prototype.slice.call(document.querySelectorAll(".track"));
+
+      /* ---------- Playback (queue = unlocked songs only) ---------- */
+      function refreshUI() {
+        var playing = !audio.paused && !audio.ended;
+        playerbar.classList.toggle("is-playing", playing);
+        document.body.classList.toggle("is-playing", playing);
+        if (playAllLabel) {
+          if (current >= 0) {
+            playAllLabel.textContent = playing
+              ? "Pause — " + trackOf(current).title
+              : "Resume — " + trackOf(current).title;
+          } else if (GATE === "all") {
+            playAllLabel.textContent = "Play All — " + FLAT.length + " Tracks";
+          } else if (GATE === "card") {
+            playAllLabel.textContent = "Play — “" + trackOf(CARD_FLAT).title + "” + “4 Tha Ride”";
+          } else {
+            playAllLabel.textContent = "Play — “4 Tha Ride” · Free";
+          }
+        }
+        cards.forEach(function (card, ai) {
+          var live = current >= 0 && FLAT[current].album === ai;
+          card.classList.toggle("is-live", live);
+          card.classList.toggle("is-playing", live && playing);
+          var btn = card.querySelector(".cover-play");
+          if (btn && albumHasUnlocked(ai)) {
+            btn.setAttribute("aria-label",
+              (live && playing ? "Pause " : "Play ") + "The Lost Tapes " + ALBUMS[ai].vol + " — " + ALBUMS[ai].title);
+          }
+        });
+        trackRows.forEach(function (row) {
+          var flatIdx = Number(row.getAttribute("data-flat"));
+          if (isNaN(flatIdx) || !isUnlocked(flatIdx)) return; /* locked rows never change state */
+          var isCur = current >= 0 && flatIdx === current;
+          row.classList.toggle("is-current", isCur);
+          row.classList.toggle("is-playing", isCur && playing);
+          if (isCur) {
+            var t = trackOf(current);
+            row.setAttribute("aria-label", (playing ? "Pause " : "Play ") + t.title);
+          }
+        });
+      }
+
+      function loadTrack(flatIdx, autoplay) {
+        if (!isUnlocked(flatIdx)) return; /* the gate: locked songs never load */
+        current = flatIdx;
+        var album = albumOf(flatIdx), track = trackOf(flatIdx);
+        audio.src = track.src;
+        audio.load();
+        pbThumb.src = album.cover;
+        pbThumb.alt = album.alt;
+        pbTitle.textContent = track.title;
+        pbSub.textContent = "The Lost Tapes " + album.vol + " — " + album.title + " · " + (album.artist || "Rob Villin");
+        seek.value = 0;
+        if (pbProgressFill) pbProgressFill.style.width = "0%";
+        tCur.textContent = "0:00";
+        tDur.textContent = track.time;
+        refreshUI();
+        if ("mediaSession" in navigator) {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: track.title,
+              artist: album.artist || "Rob Villin",
+              album: "The Lost Tapes " + album.vol + " — " + album.title,
+              artwork: [{ src: album.cover, sizes: "1024x1024", type: "image/jpeg" }]
+            });
+          } catch (e) { /* metadata is a bonus, never required */ }
+        }
+        if (autoplay) {
+          var p = audio.play();
+          if (p && p.catch) p.catch(function () { refreshUI(); });
+        }
+      }
+
+      function playFlat(flatIdx) {
+        if (!isUnlocked(flatIdx)) return; /* locked: cannot play */
+        if (flatIdx === current) { togglePlay(); return; }
+        loadTrack(flatIdx, true);
+      }
+
+      function playAlbum(ai) {
+        /* A cover plays its album's first unlocked song — the free song
+           on Vol. 10, the card's song on the card's own volume, track 1
+           under all-access. A fully locked album does nothing. */
+        var first = firstUnlockedInAlbum(ai);
+        if (first < 0) return;
+        if (current >= 0 && FLAT[current].album === ai) { togglePlay(); return; }
+        playFlat(first);
+      }
+
+      function togglePlay() {
+        if (current < 0) { loadTrack(QUEUE[0], true); return; }
+        if (audio.paused) {
+          var p = audio.play();
+          if (p && p.catch) p.catch(function () { refreshUI(); });
+        } else {
+          audio.pause();
+        }
+      }
+
+      function step(delta) {
+        /* Next/previous walk the unlocked queue only, and stop at
+           either end of it. */
+        if (current < 0) { loadTrack(QUEUE[0], true); return; }
+        var pos = QUEUE.indexOf(current);
+        if (pos < 0) { loadTrack(QUEUE[0], true); return; }
+        var np = pos + delta;
+        if (np < 0) np = 0;
+        if (np >= QUEUE.length) np = QUEUE.length - 1;
+        if (np !== pos) loadTrack(QUEUE[np], true);
+        else { audio.currentTime = 0; var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+      }
+
+      /* ---------- Events ---------- */
+      grid.addEventListener("click", function (ev) {
+        if (ev.target.closest(".dl")) { ev.stopPropagation(); return; } /* let the download happen */
+        var coverBtn = ev.target.closest(".cover-play");
+        if (coverBtn) { playAlbum(Number(coverBtn.getAttribute("data-album"))); return; }
+        var row = ev.target.closest(".track");
+        if (row) { playFlat(Number(row.getAttribute("data-flat"))); }
+      });
+      grid.addEventListener("keydown", function (ev) {
+        if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList.contains("track")) {
+          ev.preventDefault();
+          playFlat(Number(ev.target.getAttribute("data-flat")));
+        }
+      });
+
+      /* The Vol. 10 preview row inside Yo. Dot's featured section is the
+         free song: it plays through the same player in every gate
+         state, and refreshUI walks it with the other .track rows. */
+      var featTrack = document.getElementById("featTrack");
+      if (featTrack) {
+        featTrack.setAttribute("data-flat", String(FREE_FLAT));
+        featTrack.addEventListener("click", function (ev) {
+          if (ev.target.closest(".dl")) return; /* let the download happen */
+          playFlat(FREE_FLAT);
+        });
+        featTrack.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            playFlat(FREE_FLAT);
+          }
+        });
+      }
+
+      playAllBtn.addEventListener("click", function () {
+        /* The big button runs the queue — only what this visitor has
+           unlocked — from the top. Once something is loaded, the same
+           button is simply play/pause. */
+        if (current < 0) { loadTrack(QUEUE[0], true); return; }
+        togglePlay();
+      });
+      document.getElementById("btnPlay").addEventListener("click", togglePlay);
+      document.getElementById("btnNext").addEventListener("click", function () { step(1); });
+      document.getElementById("btnPrev").addEventListener("click", function () {
+        if (current >= 0 && audio.currentTime > 4) { audio.currentTime = 0; return; }
+        step(-1);
+      });
+
+      audio.addEventListener("play", refreshUI);
+      audio.addEventListener("play", function () {
+        /* Count the track that actually started playing. Locked
+           tracks never load, so they can never reach this. */
+        if (current >= 0 && TRACK_COUNTER_SLUGS[current]) {
+          countAnalytics("play-" + TRACK_COUNTER_SLUGS[current]);
+        }
+      });
+      audio.addEventListener("pause", refreshUI);
+      audio.addEventListener("loadedmetadata", function () {
+        tDur.textContent = fmt(audio.duration);
+      });
+      audio.addEventListener("timeupdate", function () {
+        if (!seeking && isFinite(audio.duration) && audio.duration > 0) {
+          seek.value = Math.round((audio.currentTime / audio.duration) * 1000);
+        }
+        if (pbProgressFill && isFinite(audio.duration) && audio.duration > 0) {
+          pbProgressFill.style.width = (audio.currentTime / audio.duration * 100) + "%";
+        }
+        tCur.textContent = fmt(audio.currentTime);
+        if (current >= 0) {
+          var card = cards[FLAT[current].album];
+          var bar = card.querySelector(".album-progress i");
+          if (bar && isFinite(audio.duration) && audio.duration > 0) {
+            bar.style.width = (audio.currentTime / audio.duration * 100) + "%";
+          }
+        }
+      });
+      audio.addEventListener("ended", function () {
+        /* Roll on to the next song in the queue — never into a locked
+           one. At the end of the queue, stop. */
+        var pos = QUEUE.indexOf(current);
+        if (pos >= 0 && pos < QUEUE.length - 1) {
+          loadTrack(QUEUE[pos + 1], true);
+        } else {
+          refreshUI();
+        }
+      });
+      audio.addEventListener("error", function () {
+        if (current >= 0) {
+          pbSub.textContent = "That track couldn't load — tap another song.";
+        }
+        refreshUI();
+      });
+
+      seek.addEventListener("input", function () {
+        seeking = true;
+        if (isFinite(audio.duration) && audio.duration > 0) {
+          tCur.textContent = fmt((seek.value / 1000) * audio.duration);
+        }
+      });
+      seek.addEventListener("change", function () {
+        if (isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = (seek.value / 1000) * audio.duration;
+        }
+        seeking = false;
+      });
+
+      volSlider.addEventListener("input", function () {
+        audio.volume = volSlider.value / 100;
+      });
+
+      if ("mediaSession" in navigator) {
+        try {
+          navigator.mediaSession.setActionHandler("play", togglePlay);
+          navigator.mediaSession.setActionHandler("pause", function () { audio.pause(); });
+          navigator.mediaSession.setActionHandler("nexttrack", function () { step(1); });
+          navigator.mediaSession.setActionHandler("previoustrack", function () { step(-1); });
+        } catch (e) { /* optional */ }
+      }
+
+      /* ---------- Present the gate: banner, hints, player start ---------- */
+      (function presentGate() {
+        var banner = document.getElementById("gateBanner");
+        var bannerIcon = document.getElementById("gateBannerIcon");
+        var bannerTitle = document.getElementById("gateBannerTitle");
+        var bannerSub = document.getElementById("gateBannerSub");
+        var hint = document.getElementById("playAllHint");
+
+        if (GATE === "all") {
+          document.body.classList.add("gate-all");
+          bannerIcon.innerHTML = ICON_KEY;
+          bannerTitle.textContent = "All-access is on — every song is unlocked";
+          bannerSub.innerHTML = "Your $5 all-access card opens <strong>all " + FLAT.length + " tracks to listen to</strong> right here on the page, Vol. 1 through Vol. 10. Downloads ride with each song's own $1 card.";
+          if (hint) hint.textContent = "All-access is on — one press runs the whole series in order, Vol. 1 through Vol. 10. Or tap any cover below to start with that album.";
+          playAllBtn.setAttribute("aria-label", "Play all " + FLAT.length + " tracks from the top");
+          /* Listen-only: the free song's download in Yo. Dot's section
+             comes off too while all-access is the unlock in hand. */
+          var featDl = document.getElementById("featDl");
+          if (featDl) featDl.parentNode.removeChild(featDl);
+          var featNote = document.getElementById("featOpenNote");
+          if (featNote) featNote.textContent = "All-access · Open";
+        } else if (GATE === "card") {
+          document.body.classList.add("gate-card");
+          var cardAlbum = albumOf(CARD_FLAT);
+          var cardTrack = trackOf(CARD_FLAT);
+          bannerIcon.innerHTML = ICON_KEY;
+          bannerTitle.textContent = "Your $1 card unlocked “" + cardTrack.title + "”";
+          bannerSub.innerHTML =
+            "The Lost Tapes " + cardAlbum.vol + " — " + cardAlbum.title +
+            " · <strong>This song is yours — it plays and downloads.</strong> “4 Tha Ride” stays open free for everybody. Every other song is locked — get the $1 card to unlock it, or the $5 all-access card to listen to them all.";
+          if (hint) hint.textContent = "Your card song “" + cardTrack.title + "” is open, and “4 Tha Ride” is free too — press play and your song is right there in the player, ready to go.";
+          playAllBtn.setAttribute("aria-label", "Play the unlocked songs — " + cardTrack.title + " and 4 Tha Ride");
+          var featNoteC = document.getElementById("featOpenNote");
+          if (featNoteC && CARD_FLAT === FREE_FLAT) featNoteC.textContent = "Your card song";
+        } else {
+          document.body.classList.add("gate-free");
+          bannerIcon.innerHTML = ICON_LOCK;
+          bannerTitle.textContent = "Free extra — “4 Tha Ride” is open for everybody";
+          bannerSub.innerHTML = "Yo. Dot ft. Rob Villin — The Lost Tapes Vol. 10 — plays free right here, no card needed. <strong>Every other song is locked — get the $1 card to unlock this song.</strong> Each $1 card opens its own song to play and download; the $5 all-access card opens all " + FLAT.length + " songs to listen to.";
+          if (hint) hint.textContent = "“4 Tha Ride” is open free — press play. Every other song is locked — get the $1 card to unlock it, or the $5 all-access card for the whole series.";
+          playAllBtn.setAttribute("aria-label", "Play 4 Tha Ride — the free open song");
+        }
+        banner.hidden = false;
+
+        /* With a one-song queue there is nothing to skip to, so grey
+           the prev/next buttons out. */
+        if (QUEUE.length <= 1) {
+          ["btnPrev", "btnNext"].forEach(function (id) {
+            var b = document.getElementById(id);
+            if (b) { b.classList.add("locked-off"); b.disabled = true; }
+          });
+        }
+
+        /* Auto-open the player on this visitor's song, paused — they
+           press play. A card scan also brings the card's album into
+           view, so the scan lands right on the song it bought. */
+        if (GATE !== "all") {
+          loadTrack(PRIMARY_FLAT, false);
+          if (GATE === "card") {
+            var cardEl = cards[FLAT[CARD_FLAT].album];
+            if (cardEl && cardEl.scrollIntoView) {
+              cardEl.scrollIntoView({ block: "center" });
+            }
+          }
+        }
+      })();
+
+      refreshUI();
+
+    </script>
+  </body>
+</html>

@@ -758,7 +758,7 @@
           <a href="#yo-dot" class="new">Featured · Yo. Dot — “4 Tha Ride” · Vol. 10 Out Now</a>
           <a href="#contact">Contact</a>
         </nav>
-        <p class="lede">From San Diego blocks to Las Vegas neon, Rob Villin built Beagle Boyz Entertainment one tape at a time. <strong>THE LOST TAPES</strong> is the whole run — <strong>eleven volumes, twenty-four tracks</strong> — set out here in order, with the standalone single “Bluu Berry Man,” which belongs to no volume, and the newest tape of all: Vol. 12, “Pop Bottles.” One song rides free for everybody — “4 Tha Ride,” Vol. 10. Every other record opens with its card: scan the card, and that song unlocks right here — to play and to download.</p>
+        <p class="lede">From San Diego blocks to Las Vegas neon, Rob Villin built Beagle Boyz Entertainment one tape at a time. <strong>THE LOST TAPES</strong> is the whole run — <strong>twelve volumes, twenty-five tracks</strong> — set out here in order, with the standalone single “Bluu Berry Man,” which belongs to no volume, and the newest tape of all: Vol. 12, “Pop Bottles.” <strong>Vol. 11 and Vol. 12 open the last chapter of The Lost Tapes.</strong> One song rides free for everybody — “4 Tha Ride,” Vol. 10. Every other record opens with its card: scan the card, and that song unlocks right here — to play and to download.</p>
       </header>
 
       <section class="freestyle" aria-label="Rob Villin videos — the freestyle and the Do'$ and Don't$ official video">
@@ -815,7 +815,7 @@
           <li class="lad-step">
             <span class="lad-price">$5</span>
             <span class="lad-name">All-access card</span>
-            <span class="lad-desc">Unlocks all 24 tracks to listen to on this page. Downloads stay with each song's own $1 card.</span>
+            <span class="lad-desc">Unlocks all 25 tracks to listen to on this page. Downloads stay with each song's own $1 card.</span>
           </li>
           <li class="lad-step">
             <span class="lad-price">$9</span>
@@ -1076,6 +1076,16 @@
           ]
         },
         {
+          vol: "Vol. 11", title: "Pray For You", cover: "assets/vol11.jpg",
+          kicker: "The Lost Tapes \u00b7 Vol. 11 \u2014 The Last Chapter Begins",
+          alt: "The Lost Tapes Vol. 11 cover \u2014 Pray For You: Rob Villin's Voloco cover art in the black-and-gold Beagle Boyz frame",
+          runtime: "2:00", catalog: "BBE-011",
+          story: "The eleventh volume \u2014 and the first page of the last chapter. \u201cPray For You\u201d \u2014 Rob Villin, pulled from the Voloco vault and mastered for the tapes. Catalogue BBE-011.",
+          tracks: [
+            { title: "Pray For You", time: "2:00", cover: "assets/song-pray-for-you.jpg", src: "assets/vol11-1-pray-for-you.mp3", file: "Rob Villin - Pray For You.mp3" }
+          ]
+        },
+        {
           vol: "Single", title: "Bluu Berry Man", cover: "assets/bluu-berry-man.jpg",
           alt: "Bluu Berry Man — standalone single cover: a still from the fan video in a gold frame — ROB VILLIN across the top, the Beagle Boyz Entertainment wordmark in gold across the center, BLUU BERRY MAN in gold lettering at the bottom",
           runtime: "1:47", standalone: true, kicker: "Standalone Single",
@@ -1086,6 +1096,7 @@
         },
         {
           vol: "Vol. 12", title: "Pop Bottles", cover: "assets/vol12.jpg",
+          kicker: "The Lost Tapes \u00b7 Vol. 12 \u2014 The Last Chapter",
           alt: "The Lost Tapes Vol. 12 cover — Pop Bottles: Rob Villin and Squad Boy in the studio, watercolor style — Squad Boy in profile at the microphone loaded with chains including the 59 South pendant, Rob Villin beside him with the cash fan, both in Beagle Boyz nameplate chains",
           runtime: "3:43", catalog: "BBE-012",
           artist: "Rob Villin ft. Squad Boy",
@@ -1096,8 +1107,8 @@
         }
       ];
 
-      /* Flat playlist across all eleven volumes plus the standalone
-         single, in album order — 24 tracks in all. */
+      /* Flat playlist across all twelve volumes plus the standalone
+         single, in album order — 25 tracks in all. */
       var FLAT = [];
       ALBUMS.forEach(function (album, ai) {
         album.tracks.forEach(function (track, ti) {
@@ -1142,6 +1153,11 @@
          title ("Da Lick" -> vol1-da-lick) and one from its audio file
          name (vol2-3-shag-g.mp3 -> vol2-shag-g). */
       var SLUG_TO_FLAT = {};
+      function volNum(album) {
+        var m = String(album.vol || "").match(/(\d+)/);
+        return m ? parseInt(m[1], 10) : 0;
+      }
+
       ALBUMS.forEach(function (album, ai) {
         album.tracks.forEach(function (track, ti) {
           var flatIdx = flatIndexOf(ai, ti);
@@ -1153,7 +1169,7 @@
             SLUG_TO_FLAT[slugifyTitle(track.title)] = flatIdx;
             return;
           }
-          var volKey = "vol" + (ai + 1) + "-";
+          var volKey = "vol" + volNum(album) + "-";
           SLUG_TO_FLAT[volKey + slugifyTitle(track.title)] = flatIdx;
           var fileSlug = String(track.src).split("/").pop().replace(/\.mp3$/i, "").split("-").slice(2).join("-");
           if (fileSlug) SLUG_TO_FLAT[volKey + fileSlug] = flatIdx;
@@ -1194,7 +1210,7 @@
         album.tracks.forEach(function (track, ti) {
           TRACK_COUNTER_SLUGS[flatIndexOf(ai, ti)] = album.standalone
             ? "single-" + slugifyTitle(track.title)
-            : "vol" + (ai + 1) + "-" + slugifyTitle(track.title);
+            : "vol" + volNum(album) + "-" + slugifyTitle(track.title);
         });
       });
       countAnalytics("beagleboyz-views");

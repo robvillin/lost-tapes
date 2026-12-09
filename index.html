@@ -758,7 +758,7 @@
           <a href="#yo-dot" class="new">Featured · Yo. Dot — “4 Tha Ride” · Vol. 10 Out Now</a>
           <a href="#contact">Contact</a>
         </nav>
-        <p class="lede">From San Diego blocks to Las Vegas neon, Rob Villin built Beagle Boyz Entertainment one tape at a time. <strong>THE LOST TAPES</strong> is the whole run — <strong>ten volumes, twenty-three tracks</strong> — set out here in order, closing with the standalone single “Bluu Berry Man,” which belongs to no volume. One song rides free for everybody — “4 Tha Ride,” Vol. 10. Every other record opens with its card: scan the card, and that song unlocks right here — to play and to download.</p>
+        <p class="lede">From San Diego blocks to Las Vegas neon, Rob Villin built Beagle Boyz Entertainment one tape at a time. <strong>THE LOST TAPES</strong> is the whole run — <strong>eleven volumes, twenty-four tracks</strong> — set out here in order, with the standalone single “Bluu Berry Man,” which belongs to no volume, and the newest tape of all: Vol. 12, “Pop Bottles.” One song rides free for everybody — “4 Tha Ride,” Vol. 10. Every other record opens with its card: scan the card, and that song unlocks right here — to play and to download.</p>
       </header>
 
       <section class="freestyle" aria-label="Rob Villin videos — the freestyle and the Do'$ and Don't$ official video">
@@ -815,7 +815,7 @@
           <li class="lad-step">
             <span class="lad-price">$5</span>
             <span class="lad-name">All-access card</span>
-            <span class="lad-desc">Unlocks all 23 tracks to listen to on this page. Downloads stay with each song's own $1 card.</span>
+            <span class="lad-desc">Unlocks all 24 tracks to listen to on this page. Downloads stay with each song's own $1 card.</span>
           </li>
           <li class="lad-step">
             <span class="lad-price">$9</span>
@@ -1083,11 +1083,21 @@
           tracks: [
             { title: "Bluu Berry Man", feat: "", time: "1:47", cover: "assets/song-bluu-berry-man.jpg", src: "assets/bluu-berry-man.mp3", file: "Rob Villin - Bluu Berry Man.mp3" }
           ]
+        },
+        {
+          vol: "Vol. 12", title: "Pop Bottles", cover: "assets/vol12.jpg",
+          alt: "The Lost Tapes Vol. 12 cover — Pop Bottles: Rob Villin and Squad Boy in the studio, watercolor style — Squad Boy in profile at the microphone loaded with chains including the 59 South pendant, Rob Villin beside him with the cash fan, both in Beagle Boyz nameplate chains",
+          runtime: "3:43", catalog: "BBE-012",
+          artist: "Rob Villin ft. Squad Boy",
+          story: "The newest volume. “Pop Bottles” — Rob Villin ft. Squad Boy, with a special guest feature riding along. Full throttle from the first bar: bottles up, chains heavy, the Beagle Boyz banner over all of it. Catalogue BBE-012.",
+          tracks: [
+            { title: "Pop Bottles", feat: "ft. Squad Boy + Special Guest Feature", time: "3:43", cover: "assets/song-pop-bottles.jpg", src: "assets/vol12-1-pop-bottles.mp3", file: "Rob Villin ft. Squad Boy - Pop Bottles.mp3" }
+          ]
         }
       ];
 
-      /* Flat playlist across all ten volumes plus the standalone
-         single, in album order — 23 tracks in all. */
+      /* Flat playlist across all eleven volumes plus the standalone
+         single, in album order — 24 tracks in all. */
       var FLAT = [];
       ALBUMS.forEach(function (album, ai) {
         album.tracks.forEach(function (track, ti) {

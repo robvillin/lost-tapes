@@ -758,7 +758,7 @@
           <a href="#yo-dot" class="new">Featured · Yo. Dot — “4 Tha Ride” · Vol. 10 Out Now</a>
           <a href="#contact">Contact</a>
         </nav>
-        <p class="lede">From San Diego blocks to Las Vegas neon, Rob Villin built Beagle Boyz Entertainment one tape at a time. <strong>THE LOST TAPES</strong> is the whole run — <strong>twelve volumes, twenty-five tracks</strong> — set out here in order, with the standalone single “Bluu Berry Man,” which belongs to no volume, and the newest tape of all: Vol. 12, “Pop Bottles.” <strong>Vol. 11 and Vol. 12 open the last chapter of The Lost Tapes.</strong> One song rides free for everybody — “4 Tha Ride,” Vol. 10. Every other record opens with its card: scan the card, and that song unlocks right here — to play and to download.</p>
+        <p class="lede">From San Diego blocks to Las Vegas neon, Rob Villin built Beagle Boyz Entertainment one tape at a time. <strong>THE LOST TAPES</strong> is the whole run — <strong>twelve volumes, twenty-six tracks</strong> — set out here in order, with the standalone single “Bluu Berry Man,” which belongs to no volume, and the newest tape of all: Vol. 12, “Pop Bottles.” <strong>Vol. 11 and Vol. 12 open the last chapter of The Lost Tapes \u2014 Prime Evil</strong>, and riding inside that chapter: \u201cGet Low,\u201d the rap-rock cut. One song rides free for everybody — “4 Tha Ride,” Vol. 10. Every other record opens with its card: scan the card, and that song unlocks right here — to play and to download.</p>
       </header>
 
       <section class="freestyle" aria-label="Rob Villin videos — the freestyle and the Do'$ and Don't$ official video">
@@ -815,7 +815,7 @@
           <li class="lad-step">
             <span class="lad-price">$5</span>
             <span class="lad-name">All-access card</span>
-            <span class="lad-desc">Unlocks all 25 tracks to listen to on this page. Downloads stay with each song's own $1 card.</span>
+            <span class="lad-desc">Unlocks all 26 tracks to listen to on this page. Downloads stay with each song's own $1 card.</span>
           </li>
           <li class="lad-step">
             <span class="lad-price">$9</span>
@@ -1086,10 +1086,19 @@
           ]
         },
         {
+          vol: "Prime Evil", title: "Get Low", cover: "assets/prime-evil.jpg",
+          alt: "Prime Evil \u2014 the last chapter cover: the masked red-and-black Prime Evil villain in the black-and-gold Beagle Boyz frame \u2014 ROB T.M.F. VILLIN IS PRIME EVIL",
+          runtime: "2:01", standalone: true, kicker: "Prime Evil \u00b7 The Last Chapter",
+          story: "Riding inside the Prime Evil chapter \u2014 \u201cGet Low,\u201d Rob Villin's rap-rock cut, mastered stupid loud at his direction. It belongs to the chapter, not to a volume of its own.",
+          tracks: [
+            { title: "Get Low", feat: "", time: "2:01", cover: "assets/song-get-low.jpg", src: "assets/prime-evil-1-get-low.mp3", file: "Rob Villin - Get Low.mp3" }
+          ]
+        },
+        {
           vol: "Single", title: "Bluu Berry Man", cover: "assets/bluu-berry-man.jpg",
           alt: "Bluu Berry Man — standalone single cover: a still from the fan video in a gold frame — ROB VILLIN across the top, the Beagle Boyz Entertainment wordmark in gold across the center, BLUU BERRY MAN in gold lettering at the bottom",
           runtime: "1:47", standalone: true, kicker: "Standalone Single",
-          story: "The one that stands alone. “Bluu Berry Man” belongs to no volume — it runs as its own single, the twenty-third track in the collection.",
+          story: "The one that stands alone. “Bluu Berry Man” belongs to no volume — it runs as its own single in the collection.",
           tracks: [
             { title: "Bluu Berry Man", feat: "", time: "1:47", cover: "assets/song-bluu-berry-man.jpg", src: "assets/bluu-berry-man.mp3", file: "Rob Villin - Bluu Berry Man.mp3" }
           ]
@@ -1108,7 +1117,7 @@
       ];
 
       /* Flat playlist across all twelve volumes plus the standalone
-         single, in album order — 25 tracks in all. */
+         single, in album order — 26 tracks in all. */
       var FLAT = [];
       ALBUMS.forEach(function (album, ai) {
         album.tracks.forEach(function (track, ti) {
